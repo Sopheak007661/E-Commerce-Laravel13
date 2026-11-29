@@ -19,7 +19,7 @@
             cursor: pointer;
         }
     </style>
-    <div class="relative bg-sky-700 text-white h-64 flex items-center justify-center bg-cover bg-center" style="background-image: url('assets/images/page-banner.jpg');">
+    <div class="relative bg-sky-700 text-white h-64 flex items-center justify-center bg-cover bg-center" style="background-image: url('assets/images/logo.jpg');">
         <div class="absolute inset-0 bg-black bg-opacity-40"></div>
         <div class="relative z-10 text-center">
             <h2 class="text-4xl font-bold mb-2">Shop</h2>
@@ -32,12 +32,12 @@
     </div>
 
     <div class="container mx-auto px-4 py-16">
-        <form id="form-filter" method="GET" action="{{route('shop.index')}}" >
+        <form id="form-filter" method="GET" action="{{route('shop.index')}}"></form>
           <div class="flex flex-col lg:flex-row gap-8">
 
             <aside class="w-full lg:w-1/4 order-2 lg:order-1 space-y-8">
 
-                @if(request()->anyFilled(['search','brand','category','min_price','sort_by','per_page']))
+                @if(request()->anyFilled(['search','brand','category','min_price','max_price','sort_by','per_page']))
                     <div class="flex items-center space-x-2">
                         Filter Applied:
                         <a href="{{route('shop.index')}}" class="text-sm text-red-500 hover:text-primary">
@@ -48,10 +48,10 @@
                 @endif
 
                 <div class="bg-gray-50 p-6 rounded-lg border">
-                    <form class="relative">
-                        <input type="text" name="search" value="{{request('search')}}" placeholder="Search product..." class="w-full border p-3 rounded focus:outline-none focus:border-primary pr-10">
-                        <button  type="submit"class="absolute right-3 top-3 text-gray-400 hover:text-primary"><i class="fa fa-search"></i></button>
-                    </form>
+                    <dev class="relative">
+                        <input form="form-filter" type="text" name="search" value="{{request('search')}}" placeholder="Search product..." class="w-full border p-3 rounded focus:outline-none focus:border-primary pr-10">
+                        <button form="form-filter"  type="submit"class="absolute right-3 top-0 text-gray-400 hover:text-primary"><i class="fa fa-search"></i></button>
+                    </dev>
                 </div>
 
                 <div class="bg-gray-50 p-6 rounded-lg border">
@@ -60,7 +60,7 @@
                         @foreach ($brands as $brand )
                             <li class="flex items-center">
                                 <label class="flex items-center cursor-pointer hover:text-primary">
-                                    <input type="checkbox" name="brand[]" value="{{$brand->id}}" class="custom-checkbox peer hidden filter-checkbox " {{in_array($brand->id,(array) request('brand',[])) ? 'checked' : ''}} >
+                                    <input form="form-filter" type="checkbox" name="brand[]" value="{{$brand->id}}" class="custom-checkbox peer hidden filter-checkbox " {{in_array($brand->id,(array) request('brand',[])) ? 'checked' : ''}} >
                                     <div class="w-4 h-4 border  border-gray-300 rounded mr-3 flex items-center justify-center bg-white transition peer-checked:bg-primary peer-checked:border-primary text-transparent peer-checked:text-white">
                                         <i class="fa fa-check text-[10px]"></i>
                                     </div>
@@ -78,7 +78,7 @@
                         @foreach ($categories as $category )
                             <li class="flex items-center">
                                 <label class="flex items-center cursor-pointer hover:text-primary">
-                                    <input type="checkbox" name="category[]" value="{{$category->id}}" class="custom-checkbox peer hidden filter-checkbox " {{in_array($category->id,(array) request('category',[])) ? 'checked' : ''}} >
+                                    <input form="form-filter" type="checkbox" name="category[]" value="{{$category->id}}" class="custom-checkbox peer hidden filter-checkbox " {{in_array($category->id,(array) request('category',[])) ? 'checked' : ''}} >
                                     <div class="w-4 h-4 border  border-gray-300 rounded mr-3 flex items-center justify-center bg-white transition peer-checked:bg-primary peer-checked:border-primary text-transparent peer-checked:text-white">
                                         <i class="fa fa-check text-[10px]"></i>
                                     </div>
@@ -99,8 +99,8 @@
                         <!-- The Action Colored Track -->
                         <div id="range-track" class="absolute h-1 bg-primary rounded top-6 z-10" style="left: 0%; width:100%"></div>
                        
-                        <input type="range"  name="min_price" min="0" max="1000" value="{{request('min_price',0)}}" class="absolute w-full h-1 bg-transparent appearance-none top-6 left-0 pointer-events-none z-20 custom-range-slider price-slider" id="range-min">
-                        <input type="range" name="max_price" min="0" max="1000" value="{{request('max_price', 1000)}}" class="absolute w-full h-1 bg-transparent appearance-none top-6 left-0 pointer-events-none z-20 custom-range-slider price-slider" id="range-max">
+                        <input form="form-filter" type="range"  name="min_price" min="0" max="1000" value="{{request('min_price',0)}}" class="absolute w-full h-1 bg-transparent appearance-none top-6 left-0 pointer-events-none z-20 custom-range-slider price-slider" id="range-min">
+                        <input  form="form-filter" type="range" name="max_price" min="0" max="1000" value="{{request('max_price', 1000)}}" class="absolute w-full h-1 bg-transparent appearance-none top-6 left-0 pointer-events-none z-20 custom-range-slider price-slider" id="range-max">
 
                         <div class="flex justify-between mt-4 text-sm font-medium text-gray-600">
                             <span>$<span id="price-min-display">{{request('min_price', 0)}}</span></span>
@@ -164,17 +164,17 @@
 
                     <div class="flex flex-col sm:flex-row space-y-4 items-start sm:items-center sm:space-x-6">
                         <div class="flex space-x-2">
-                            <button id="btn-grid" class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white transition">
+                            <button type="button" id="btn-grid" class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white transition">
                                 <i class="fa fa-th"></i>
                             </button>
-                            <button id="btn-list" class="w-8 h-8 flex items-center justify-center rounded bg-gray-200 hover:bg-primary hover:text-white transition">
+                            <button type="button" id="btn-list" class="w-8 h-8 flex items-center justify-center rounded bg-gray-200 hover:bg-primary hover:text-white transition">
                                 <i class="fa fa-list"></i>
                             </button>
                         </div>
 
                         <div class=" flex items-center ">
                             <span class="mr-2 text-sm font-medium">Sort By:</span>
-                            <select name="sort_by" class="border rounded p-1 px-7 text-sm focus:outline-none focus:border-primary auto-submit">
+                            <select   form="form-filter" name="sort_by" class="border rounded p-1 px-7 text-sm focus:outline-none focus:border-primary auto-submit">
                                 <option value="newest" {{request("sort_by") === "newest" ? "selected":""}}>Newest</option>
                                 <option value="price_asc" {{request("sort_by") === "price_asc" ? "selected":""}}>Low to High</option>
                                 <option value="price_desc" {{request("sort_by") === "price_desc" ? "selected":""}}>High to Low</option>
@@ -184,7 +184,7 @@
 
                         <div class="flex items-center">
                             <span class="mr-2 text-sm font-medium">View :</span>
-                            <select name="per_page" class="border rounded p-1 px-7 text-sm focus:outline-none focus:border-primary auto-submit">
+                            <select  form="form-filter" name="per_page" class="border rounded p-1 px-7 text-sm focus:outline-none focus:border-primary auto-submit">
                                 <option value="12" {{request("per_page") == "12"  ? "selected" : ""}}>12 Products</option>
                                 <option value="24" {{request("per_page") == "24"  ? "selected" : ""}}>24 Products</option>
                                 <option value="48" {{request("per_page") == "48"  ? "selected" : ""}}>48 Products</option>
@@ -208,6 +208,20 @@
                                 @php
                                     $isInWishlist = Cart::instance('wishlist') ->content()-> contains('id', $product->id);
                                 @endphp
+                                <form action="{{route('cart.add')}}" method="POST" class="flex flex-wrap items-center gap-4 mb-8">
+                                    @csrf
+                                    <input type="hidden" name="product_id" value="{{$product->id}}">
+                                    <input type="hidden" name="price" value="{{$product->sale_price? $product->sale_price : $product->regular_price}}">
+                                    <input type="hidden" name="name" value="{{$product->name}}">
+                                    <div class="flex border rounded absolute bottom-20 ">
+                                        <button type="button" class="qty-btn px-3 py-2 bg-gray-300 hover:opacity-[1] active:opacity-[0.5] text-gray-950 opacity-[0.7]" onclick="updateQty(-1)">-</button>
+                                        <input type="number" name="quantity" id="qty-input" value="1" class="w-12 text-center text-gray-950 bg-gray-300 opacity-[0.7] focus:outline-none">
+                                        <button  type="button" class="qty-btn px-3 py-2 bg-gray-300 hover:opacity-[1] active:opacity-[0.5] text-gray-950 opacity-[0.7]" onclick="updateQty(1)">+</button>
+                                    </div>
+                                    <button type="submit" class="w-10 h-10 bg-white rounded-full shadow hover:bg-primary hover:text-white flex items-center justify-center transition">
+                                        <i class="fa-solid fa-bag-shopping"></i>
+                                    </button>
+                                </form>
                                 <form action="{{route('wishlist.add')}}" method="POST">
                                 @csrf
                                     <input type="hidden" name="product_id" value="{{$product->id}}">
@@ -222,17 +236,13 @@
                                         @endif
                                     </button>
                                 </form>
-                                <button class="w-10 h-10 bg-white rounded-full shadow hover:bg-primary hover:text-white flex items-center justify-center transition">
-                                    <i class="fa-solid fa-bag-shopping"></i>
-                                </button>
-                                <button class="w-10 h-10 bg-white rounded-full shadow hover:bg-primary hover:text-white flex items-center justify-center transition">
+                                <button type="button" class="w-10 h-10 bg-white rounded-full shadow hover:bg-primary hover:text-white flex items-center justify-center transition">
                                     <i class="fa-solid fa-magnifying-glass"></i>
                                 </button>
                             </div>
                         </div>
                         <div class="text-center">
                             <h4 class="text-lg font-medium hover:text-primary"><a href="{{route('shop.product.details',$product->slug)}}">{{$product->name}}</a></h4>
-                            <p class="text-primary font-bold mt-1">
                             <div class="mg-4">
                                 <div class="flex items-center space-x-4 mb-2">
                                     @if($product->sale_price && $product->sale_price < $product->regular_price)
@@ -263,9 +273,9 @@
                                     Block out the haters with the fresh adidas® Originals Kaval Windbreaker Jacket. Part of the Kaval Collection. Regular fit is eased, but not sloppy, and perfect for any activity.
                                 </p>
                                 <div class="flex space-x-2">
-                                    <button class="px-4 py-2 border rounded hover:bg-primary hover:text-white transition"><i class="fa-regular fa-heart"></i></button>
-                                    <button class="px-4 py-2 border rounded hover:bg-primary hover:text-white transition"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
-                                    <button class="px-4 py-2 border rounded hover:bg-primary hover:text-white transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button  type="button" class="px-4 py-2 border rounded hover:bg-primary hover:text-white transition"><i class="fa-regular fa-heart"></i></button>
+                                    <button type="button" class="px-4 py-2 border rounded hover:bg-primary hover:text-white transition"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+                                    <button type="button" class="px-4 py-2 border rounded hover:bg-primary hover:text-white transition"><i class="fa-solid fa-magnifying-glass"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -314,7 +324,7 @@
                
                 </div>
               </div>
-            </form>
+        </div>
         </div>
 
         <script>

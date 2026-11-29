@@ -46,7 +46,7 @@
         <div class="container mx-auto py-4">
             <div class="flex justify-between items-center">
                 <div class="w-1/4">
-                    <a href="index.php">
+                    <a href="{{route('home.index')}}">
                         <img src="https://i.ibb.co/chTsqTqc/download-26.png" alt="Logo" class="max-w-[200px] w-[100px]" />
                     </a>
                 </div>
@@ -66,7 +66,9 @@
                 <div class="w-1/4 flex justify-end items-center space-x-6">
                     <div class="relative group">
                         <button class="text-2xl hover:text-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
-                        <div class="absolute right-0 mt-2 w-64 bg-white border shadow-lg p-3 rounded opacity-0 group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                        <div class="absolute right-0 pt-2 w-64 z-50 invisible opacity-0 transition-all duration-300
+                            group-hover:visible group-hover:opacity-100
+                            group-focus-within:visible group-focus-within:opacity-100">
                             
                             <form id="form-filter" method="GET" action="{{route('shop.index')}}" >
                                 <div class="flex flex-col lg:flex-row gap-8">
@@ -139,7 +141,7 @@
                     <i class="fa-solid fa-bars"></i>
                 </button>
 
-                <a href="index.php">
+                <a href="{{route('home.index')}}">
                     <img src="https://i.ibb.co/chTsqTqc/download-26.png" alt="Logo" class=" mr-20 max-w-[120px]" />
                 </a>
 
@@ -222,11 +224,11 @@
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div>
-                    <img src="{{asset('assets/images/logo.jpg')}}" alt=" Logo" class="mb-6 max-w-[200px]" />
+                    <img src="{{asset('assets/images/logo.jpg')}}" alt=" Logo" class="mb-6 max-w-[100px] min-w-[50px]" />
                     <ul class="space-y-2 text-sm">
                         <li>ABC, Address Here, Country</li>
-                        <li>Call Us: <a href="#" class="hover:text-primary transition">+000 000 0000</a></li>
-                        <li>Email: <a href="#" class="hover:text-primary transition">info@surfsidemedia.in</a></li>
+                        <li>Call Us: <a href="#" class="hover:text-primary transition">+855 93683574</a></li>
+                        <li>Email: <a href="#" class="hover:text-primary transition">sopheakp@gmail.com</a></li>
                     </ul>
                     <div class="flex space-x-4 mt-6">
                         <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition"><i class="fab fa-twitter"></i></a>
@@ -238,10 +240,22 @@
                 <div>
                     <h4 class="text-white font-bold text-lg mb-6">Our Categories</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="#" class="hover:text-primary transition">Category 1</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Category 2</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Furniture</a></li>
-                        <li><a href="#" class="hover:text-primary transition">Lighting</a></li>
+                        <ul class="space-y-3 hidden">
+                            @foreach ($categories as $category )
+                                <li class="flex items-center">
+                                    <label class="flex items-center cursor-pointer hover:text-primary">
+                                        <input form="form-filter" type="checkbox"  name="category[]"  value="{{$category->id}}" class="custom-checkbox peer hidden filter-checkbox " {{in_array($category->id,(array) request('category',[])) ? 'checked' : ''}} >
+                                        <div class="w-4 h-4 border  border-gray-300 rounded mr-3 flex items-center justify-center bg-white transition peer-checked:bg-primary peer-checked:border-primary text-transparent peer-checked:text-white">
+                                            <i class="fa fa-check text-[10px]"></i>
+                                        </div>
+                                        {{$category->name}} ({{$category->products_count}})
+                                    </label>
+                                </li>
+                            @endforeach
+                        </ul>
+                        @foreach ($categories as $category )
+                             <li><a href="{{route('shop.index',['category'=>$category->id])}}" class="hover:text-primary transition">{{$category->name}}</a></li>
+                        @endforeach
                     </ul>
                 </div>
 
@@ -258,9 +272,9 @@
                 <div>
                     <h4 class="text-white font-bold text-lg mb-6">My Account</h4>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="login.php" class="hover:text-primary transition">Sign In</a></li>
-                        <li><a href="cart.php" class="hover:text-primary transition">View Cart</a></li>
-                        <li><a href="wishlist.php" class="hover:text-primary transition">My Wishlist</a></li>
+                        <li><a href="{{route('admin.index')}}" class="hover:text-primary transition">Sign In</a></li>
+                        <li><a href="{{route('cart.index')}}" class="hover:text-primary transition">View Cart</a></li>
+                        <li><a href="{{route('wishlist.index')}}" class="hover:text-primary transition">My Wishlist</a></li>
                         <li><a href="#" class="hover:text-primary transition">Track My Order</a></li>
                     </ul>
                 </div>

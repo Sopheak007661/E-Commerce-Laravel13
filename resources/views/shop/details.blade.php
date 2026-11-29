@@ -1,10 +1,12 @@
 <x-app-layout>
-    <div class="relative bg-sky-700 text-white h-64 flex items-center justify-center bg-cover bg-center" style="background-image: url('assets/images/page-banner.jpg');">
+    <div class="relative bg-sky-700 text-white h-64 flex items-center justify-center bg-cover bg-center" style="background-image: url('assets/images/logo.jpg');">
         <div class="absolute inset-0 bg-black bg-opacity-40"></div>
         <div class="relative z-10 text-center">
             <h2 class="text-4xl font-bold mb-2">Product Details</h2>
             <ul class="flex justify-center space-x-2 text-sm">
                 <li><a href="{{route('home.index')}}" class="hover:text-primary">Home</a></li>
+                <li>/</li>
+                <li><a href="{{route('shop.index')}}" class="hover:text-primary">Shop</a></li>
                 <li>/</li>
                 <li class="text-primary">Product Details</li>
             </ul>
@@ -94,25 +96,44 @@
                     <p class="text-gray-600 mb-8 leading-relaxed">
                         {{$product->short_description}}
                     </p>
-    
-                    <form action="{{route('cart.add')}}" method="POST" class="flex flex-wrap items-center gap-4 mb-8">
-                        @csrf
-                        <input type="hidden" name="product_id" value="{{$product->id}}">
-                        <input type="hidden" name="price" value="{{$product->sale_price? $product->sale_price : $product->regular_price}}">
-                        <input type="hidden" name="name" value="{{$product->name}}">
-                        <div class="flex border rounded">
-                            <button type="button" class="qty-btn px-3 py-2 hover:bg-gray-100" onclick="updateQty(-1)">-</button>
-                            <input type="number" name="quantity" id="qty-input" value="1" class="w-12 text-center focus:outline-none" readonly>
-                            <button  type="button" class="qty-btn px-3 py-2 hover:bg-gray-100" onclick="updateQty(1)">+</button>
-                        </div>
-    
-                        <button type="submit" class="bg-sky-700 text-white px-8 py-3 rounded hover:bg-primary transition font-medium">Add To Cart</button>
-                        
-                        <div class="flex space-x-2">
-                            <a href="#" class="w-10 h-10 flex items-center justify-center border rounded hover:bg-primary hover:text-white transition"><i class="fa-regular fa-heart text-xl"></i></a>
+
+                    <div class="flex flex-row gap-5">
+                        <form action="{{route('cart.add')}}" method="POST" class="flex flex-wrap items-center gap-4 mb-8">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{$product->id}}">
+                            <input type="hidden" name="price" value="{{$product->sale_price? $product->sale_price : $product->regular_price}}">
+                            <input type="hidden" name="name" value="{{$product->name}}">
+                            <div class="flex border rounded">
+                                <button type="button" class="qty-btn px-3 py-2 hover:bg-gray-100" onclick="updateQty(-1)">-</button>
+                                <input type="number" name="quantity" id="qty-input" value="1" class="w-12 text-center focus:outline-none" readonly>
+                                <button  type="button" class="qty-btn px-3 py-2 hover:bg-gray-100" onclick="updateQty(1)">+</button>
+                            </div>
+                            <button type="submit" class="bg-sky-700 text-white px-8 py-3 rounded hover:bg-primary transition font-medium">Add To Cart</button>
+                        </form>
+                            
+                        <div class="flex gap-5">
+                            @php
+                                $isInWishlist = Cart::instance('wishlist') ->content()-> contains('id', $product->id);
+                            @endphp
+                            <div>
+                                <form action="{{route('wishlist.add')}}" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="product_id" value="{{$product->id}}">
+                                        <input type="hidden" name="name" value="{{$product->name}}">
+                                        <input type="hidden" name="quantity" value="1">
+                                        <input type="hidden" name="price" value="{{$product->sale_price ?: $product->regualer_price}}">
+                                        <button type="submit" class="w-10 h-10 bg-white rounded-full shadow hover:bg-primary hover:text-white flex items-center justify-center transition">
+                                        @if($isInWishlist)
+                                        <i class="fa-solid fa-heart"></i>
+                                        @else
+                                            <i class="fa-regular fa-heart"></i>
+                                        @endif
+                                </form>
+                            </div>
                             <a href="#" class="w-10 h-10 flex items-center justify-center border rounded hover:bg-primary hover:text-white transition"><i class="fa-solid fa-shuffle text-xl"></i></a>
                         </div>
-                    </form>
+                    </div>
+                    
     
                     <div class="space-y-2 text-sm text-gray-600 border-t pt-6">
                         <p><span class="font-bold text-gray-800 w-24 inline-block">SKU:</span> {{$product->SKU}}</p>

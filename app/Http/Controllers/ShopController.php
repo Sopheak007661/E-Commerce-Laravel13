@@ -25,11 +25,11 @@ class ShopController extends Controller
         $perPage = $request->input('per_page',12);
 
         if($request->filled('brand')){
-            $brandIds = $request -> input('brand' , []);
+            $brandIds =(array)$request -> input('brand' , []);
             $query -> whereIn('brand_id',$brandIds);
         }
         if($request->filled('category')){
-            $categoryIds = $request -> input('category' , []);
+            $categoryIds =(array)$request -> input('category' , []);
             $query -> whereIn('category_id',$categoryIds);
         }
 
@@ -47,10 +47,6 @@ class ShopController extends Controller
             });
         }
         
-
-        
-        
-
         $products = $query->paginate($perPage)->withQueryString();
        
         $brands = Brand::withCount('products') -> orderBy('name', 'ASC')->get();
